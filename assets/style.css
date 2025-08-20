@@ -10,13 +10,22 @@ body {
 }
 
 .container {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;   
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: 560px;
+  height: 560px;
+  background-color: #484d53;
+  box-sizing: border-box ;
+  border: 15px solid #c0c3c2;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 #canvas {
+    position: inline-block;
     height: 20px;
     width: 20px;
     margin: 50px 100px;
