@@ -3,12 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Image</title>
+    <title>Pixel Portrait</title>
+    <meta name="description" content="A childhood photo drawn as a 20x20 pixel art portrait with pure CSS.">
     <link rel="stylesheet" href="assets/style.css">
+    <style>
+        * { box-sizing: border-box; }
+        .credit {
+            position: fixed;
+            bottom: 12px;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            font: 12px system-ui, sans-serif;
+            color: #667;
+        }
+        .credit a { color: #667; }
+        @media (max-width: 600px) {
+            .container { transform: scale(0.62); }
+        }
+        @media (max-width: 400px) {
+            .container { transform: scale(0.56); }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <div id="canvas"></div>
+        <div id="canvas" role="img" aria-label="Pixel art portrait of a child"></div>
     </div>
+    <p class="credit">CSS pixel art · <a href="https://github.com/bry-ly/pixel-portrait">source</a></p>
 </body>
 </html>
