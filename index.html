@@ -8,13 +8,50 @@
     <link rel="stylesheet" href="assets/style.css">
     <style>
         * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+        .photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        .toggle-input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .toggle-input:checked ~ .container .photo { display: block; }
+        .toggle-input:checked ~ .container #canvas { visibility: hidden; }
+        .toggle {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid #c0c3c2;
+            background: #fff;
+            color: #333;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            user-select: none;
+        }
+        .toggle .art { display: none; }
+        .toggle-input:checked ~ .toggle .original { display: none; }
+        .toggle-input:checked ~ .toggle .art { display: inline; }
         .credit {
             position: fixed;
             bottom: 12px;
             width: 100%;
             margin: 0;
             text-align: center;
-            font: 12px system-ui, sans-serif;
+            font-size: 12px;
             color: #667;
         }
         .credit a { color: #667; }
@@ -27,9 +64,15 @@
     </style>
 </head>
 <body>
+    <input type="checkbox" id="toggle" class="toggle-input">
     <div class="container">
         <div id="canvas" role="img" aria-label="Pixel art portrait of a child"></div>
+        <img class="photo" src="img/me.jpg" alt="Original childhood photo">
     </div>
+    <label for="toggle" class="toggle">
+        <span class="original">Show original photo</span>
+        <span class="art">Show pixel art</span>
+    </label>
     <p class="credit">CSS pixel art · <a href="https://github.com/bry-ly/pixel-portrait">source</a></p>
 </body>
 </html>
